@@ -20,7 +20,7 @@
 | ac3-detail-submitted.jpg | pages/support/faq-detail/index?demo=detail-submitted | 反馈区标题变为「已反馈」，下方绿色对勾 + 「感谢反馈，我们会持续改进」；「有用」「没用」两个按钮与原因面板均已消失；底部「仍未解决？转人工」仍在 |
 | ac4-search-empty.jpg | pages/support/faq/index?demo=search-empty | 搜索框内为「zzz不存在」；空状态卡标题「没找到答案」，副文案「换个词试试，或者直接找人问」；并排两个按钮，蓝色主按钮「转人工」、灰色次按钮「问问管家」 |
 | ac4-handoff-entry.jpg | pages/support/handoff/index?faq_id=FAQ-1010 | 导航「转人工」；标题「转人工」，说明「这里会把来源信息一起带给管家，不用重复描述问题。」；信息行「来源」=「来自 FAQ FAQ-1010」、「faq_id」=「FAQ-1010」；底部按钮「提交工单」 |
-| ac4-butler-entry.jpg | pages/butler/chat/index?q=zzz不存在 | 导航「管家对话」；右侧蓝色气泡「zzz不存在」；左侧白气泡「你想问的是「zzz不存在」，我来帮你查一下。」；下方灰色小字「管家对话（另一工单实现），此处只回显带入的搜索词」 |
+| ac4-butler-entry.jpg | pages/butler/chat/index?q=zzz不存在 | 导航「管家对话」；页头左侧「管家对话」、右侧蓝色「帮助中心 ›」入口（进入 FAQ 首页）；右侧蓝色气泡「zzz不存在」；左侧白气泡「你想问的是「zzz不存在」，我来帮你查一下。」；下方灰色小字「管家对话（另一工单实现），此处只回显带入的搜索词」 |
 
 ## 二、这些截图对应哪条 AC
 

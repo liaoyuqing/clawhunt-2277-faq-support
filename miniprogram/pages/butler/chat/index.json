@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "管家对话",
-  "usingComponents": {}
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
 }

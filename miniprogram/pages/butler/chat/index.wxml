@@ -1,4 +1,12 @@
 <view class="page">
+  <view class="head">
+    <text class="head__title">管家对话</text>
+    <view class="entry" id="butler-faq-entry" bindtap="goFaq">
+      <text class="entry__label">{{faqEntry}}</text>
+      <t-icon name="chevron-right" size="26rpx" color="#0052d9" />
+    </view>
+  </view>
+
   <view class="bubble bubble--user" wx:if="{{hasQuery}}" id="user-bubble">
     <text id="butler-q">{{query}}</text>
   </view>

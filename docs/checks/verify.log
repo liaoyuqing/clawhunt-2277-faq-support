@@ -1,103 +1,36 @@
-$ node scripts/build-npm.mjs
 
+> clawhunt-2277-faq-support@1.0.0 verify
+> npm run build:npm && npm run typecheck && npm run test
+
+
+> clawhunt-2277-faq-support@1.0.0 build:npm
+> node scripts/build-npm.mjs
 
 [build-npm] tdesign-miniprogram@1.18.0 → miniprogram/miniprogram_npm/tdesign-miniprogram
 [build-npm] 产物文件数 1191，总字节 1533408
 
-$ npx tsc --noEmit
-tsc exit=0
+> clawhunt-2277-faq-support@1.0.0 typecheck
+> tsc --noEmit
 
-$ npx vitest run --reporter=verbose
+
+> clawhunt-2277-faq-support@1.0.0 test
+> vitest run
+
 
  RUN  v5.1.2 E:/AI接单/Clawhunt/delivery/work/2277/repo
 
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 原因选项恰好三项，文案是没解决 / 看不懂 / 信息过时 2ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > idle → picking：点「没用」弹出原因选择，初始未选 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > pickReason 记下选择，未选原因时 submitStart 原样返回（不发起提交） 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 走完全流程后进入 submitted，按钮文案变「已反馈」 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 提交中（submitting）拒绝一切新动作，也不会被再次提交 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 已反馈后连点 3 次「没用」：每次都返回同一个对象（=== 同一） 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 已反馈后 pickReason / submitStart / submitFail / tapUseful 全部原样返回 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 点「有用」直接进 submitting 且不带原因，成功后 submitted.useful=true 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 提交失败可从 failed 重试，reason 保留原选择 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > submitOk 只接受 submitting 态；idle / picking 调它不会凭空变成已反馈 0ms
- ✓ tests/feedback.spec.ts > AC3 有用 / 没用状态机 > 已反馈是一个吸收态：从任何状态反复施加任何动作都不会离开 0ms
- ✓ tests/screenshots.spec.ts > 截图索引与磁盘文件一致 > 索引里列出的每一张图都真实存在且不是空文件 5ms
- ✓ tests/screenshots.spec.ts > 截图索引与磁盘文件一致 > 索引里引用的 demo 取值都在 utils/demo.ts 的常量里，且四个 AC 都有图可指 1ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 默认等待 400ms（验收标准写死的数字） 2ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 单次调用：推进 399ms 不执行，推进到 400ms 恰好执行一次 2ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 连续 5 次输入（间隔 0/100/200/300ms）：到 399ms 仍 0 次，到 400ms 恰好 1 次，参数是最后一次 1ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 每来一个新字符都重置计时：间隔 200ms 连打两次，最终仍只执行一次 0ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > cancel() 之后推进 10 秒也不再触发 0ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > flush() 立即补发挂起的那一次，且不会再被计时器二次触发 0ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 两次互不重叠的调用会各自执行一次 0ms
- ✓ tests/debounce.spec.ts > AC1 防抖调度器：窗口内只执行最后一次 > 没有挂起时 flush() 是空操作，不会凭空执行 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 单次命中：把「会员」切成 命中 + 剩余 两段 3ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 多次出现时每一处都单独成段且全部命中 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 大小写不敏感：小写 vip 能命中大写 VIP，返回的仍是原文大小写 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词含正则特殊字符时按字面匹配且不抛错（10 个字符各测一次） 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词为空串：整段一段、hit 全为 false，不抛错 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词只有空白：按空关键词处理（normalizeKeyword 先压空） 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词比原文长：原样返回一段、不命中 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 原文为 null / 空串：返回空数组 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词为 null / undefined：整段不命中 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 全角半角混排不丢字符：切分前后逐字相等 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 关键词内部连续空白被压成一个空格：「会员   权益」能命中「会员 权益」 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 命中在开头与结尾时不多切出空段 0ms
- ✓ tests/highlight.spec.ts > AC2 关键词高亮切分 > 切分不增字符：任意文本与关键词组合下拼接结果恒等于原文 0ms
- ✓ tests/navigation.spec.ts > AC4 搜索无结果的两个出口，跳转参数正确 > 点「转人工」：url 是 handoff?from=faq_search&q=<搜索词> 3ms
- ✓ tests/navigation.spec.ts > AC4 搜索无结果的两个出口，跳转参数正确 > 点「问问管家」：url 是 butler/chat?q=<搜索词>，不带 from 0ms
- ✓ tests/navigation.spec.ts > AC4 搜索无结果的两个出口，跳转参数正确 > 桩页 onLoad 能把原搜索词原样取回（含中文与空格） 0ms
- ✓ tests/navigation.spec.ts > AC4 搜索无结果的两个出口，跳转参数正确 > 搜索词含 & = # 时参数不被截断（转义正确） 0ms
- ✓ tests/navigation.spec.ts > 详情页与入口页的跳转 > 详情页底部「仍未解决？转人工」带 faq_id 0ms
- ✓ tests/navigation.spec.ts > 详情页与入口页的跳转 > 点搜索结果进详情页带 id 0ms
- ✓ tests/navigation.spec.ts > 详情页与入口页的跳转 > 相关问题用 redirectTo，不堆栈 1ms
- ✓ tests/navigation.spec.ts > 详情页与入口页的跳转 > 「我的」与管家对话两个入口都指向 FAQ 首页 0ms
- ✓ tests/navigation.spec.ts > 桩页参数解析的边界 > 没有任何参数时不编造来源 0ms
- ✓ tests/navigation.spec.ts > 桩页参数解析的边界 > 只带 faq_id 时也认作来自 FAQ 0ms
- ✓ tests/navigation.spec.ts > 桩页参数解析的边界 > 管家页无 q 时给默认开场白 0ms
- ✓ tests/page-detail.spec.ts > 详情页：标题、富文本、相关问题 > load() 取到标题与答案，答案里保留 <strong> 与 <ul><li> 结构 3ms
- ✓ tests/page-detail.spec.ts > 详情页：标题、富文本、相关问题 > 相关问题恰好 3 条，且不含自己 0ms
- ✓ tests/page-detail.spec.ts > 详情页：标题、富文本、相关问题 > id 不存在时 question 为空串（页面显示「问题不存在」而不是白屏） 0ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 完整路径：点没用弹出原因面板，选「没解决」，提交后按钮文案变「已反馈」 1ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 已反馈后连点 3 次「没用」+ 3 次「提交」：mock 仍只被调用 1 次 0ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 没选原因就点提交：不发请求，状态仍停在 picking 0ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 三个原因都能走通，提交后按钮文案都是「已反馈」 0ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 点「有用」也是一次提交，成功后同样是「已反馈」 0ms
- ✓ tests/page-detail.spec.ts > AC3 点没用 → 选原因 → 变已反馈且不能重复提交 > 提交失败可从 failed 重试成功，不会卡在「提交中」 2ms
- ✓ tests/page-detail.spec.ts > demo=detail-feedback / detail-submitted 与真实交互同源 > jumpToSubmitted 走的是「点没用 → 选原因 → 提交成功」三步，状态与真实提交一致 0ms
- ✓ tests/page-detail.spec.ts > demo=detail-feedback / detail-submitted 与真实交互同源 > demo=detail-feedback 预置：reasonSheetOpen=true 且 reasonDraft=not_solved 0ms
- ✓ tests/page-faq.spec.ts > AC1 首页：连续输入只在停止 400ms 后发出一次搜索请求 > 连打 5 次（间隔 0/100/200/300ms）：399ms 时 0 次，400ms 时恰好 1 次且用最后一次的输入 5ms
- ✓ tests/page-faq.spec.ts > AC1 首页：连续输入只在停止 400ms 后发出一次搜索请求 > 打完字 200ms 后又打一个字：总计仍是 1 次，参数是最新值 1ms
- ✓ tests/page-faq.spec.ts > AC1 首页：连续输入只在停止 400ms 后发出一次搜索请求 > 清空输入后 cancel()：推进 10 秒也不发请求、下拉收起 0ms
- ✓ tests/page-faq.spec.ts > AC1 首页：连续输入只在停止 400ms 后发出一次搜索请求 > 搜索无结果时把 showEmpty 置真（供 AC4 的两个出口） 0ms
- ✓ tests/page-faq.spec.ts > AC2 首页：搜索结果带高亮段 > 搜「会员」：下拉最多 10 条，每条都带分段，命中段 hit=true 1ms
- ✓ tests/page-faq.spec.ts > AC2 首页：搜索结果带高亮段 > 切分不影响问题原文：每一行的分段拼回去都等于原问题 0ms
- ✓ tests/page-faq.spec.ts > 热门问题与分类浏览 > 热门问题恰好 10 条（需求原文的数量） 0ms
- ✓ tests/page-faq.spec.ts > 热门问题与分类浏览 > 分类共 6 个，每个都有条目数，总数 54 条 0ms
- ✓ tests/page-faq.spec.ts > 热门问题与分类浏览 > 切换分类拉第一页 8 条、hasMore=true；触底再取 1 条后合并 9 条、hasMore=false 1ms
- ✓ tests/page-faq.spec.ts > 热门问题与分类浏览 > hasMore=false 之后触底不再发请求（listByCategory 调用次数不增加） 0ms
- ✓ tests/page-faq.spec.ts > 热门问题与分类浏览 > 加载中再触发触底不并发（loading 期间不重复请求） 0ms
- ✓ tests/page-faq.spec.ts > demo 入口参数造出的状态与真实交互同源 > demo=search-hit 的预置关键词经同一套防抖与搜索逻辑，产出 10 条高亮结果 0ms
- ✓ tests/page-faq.spec.ts > demo 入口参数造出的状态与真实交互同源 > demo=search-empty 的预置关键词产出空结果且 showEmpty=true 0ms
- ✓ tests/page-faq.spec.ts > demo 入口参数造出的状态与真实交互同源 > demo=category-more 走的是 selectCategory + onReachBottom，合并后 9 条 0ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > 第一页 8 条 + 第二页 1 条：合并后 9 条，page=2，hasMore=false 2ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > 两页出现重复 id 时只保留先出现的那一条（翻页抖动不渲染重复行） 1ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > 整页都是重复时不新增，但 page 与 hasMore 仍然前进 0ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > hasMore=false 之后不再请求：shouldLoadMore 返回 false 0ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > 加载中再触发不并发：loading=true 时 shouldLoadMore 返回 false 0ms
- ✓ tests/paging.spec.ts > 分类浏览的触底加载 > 空分类判空 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 普通参数按 key=value 拼，多个用 & 连接 2ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > undefined / null / 空串一律丢弃（不出现 q=） 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 中文、空格、& = # 都做整体转义，往返后与原值完全一致 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 无结果页「转人工」带上来源与搜索词，「问问管家」只带搜索词 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 详情页底部按钮只带 faq_id 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 路径本身已带问号时改用 & 续接 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > 路由常量与 app.json 里登记的页面一一对应 0ms
- ✓ tests/query.spec.ts > AC4 跳转参数拼接 > readParam 只认字符串与数字，缺失给空串 0ms
+ ✓ tests/screenshots.spec.ts (2 tests) 5ms
+ ✓ tests/feedback.spec.ts (11 tests) 5ms
+ ✓ tests/debounce.spec.ts (8 tests) 5ms
+ ✓ tests/highlight.spec.ts (13 tests) 6ms
+ ✓ tests/navigation.spec.ts (11 tests) 5ms
+ ✓ tests/page-detail.spec.ts (11 tests) 8ms
+ ✓ tests/page-faq.spec.ts (14 tests) 9ms
+ ✓ tests/paging.spec.ts (6 tests) 7ms
+ ✓ tests/query.spec.ts (8 tests) 6ms
 
  Test Files  9 passed (9)
       Tests  84 passed (84)
-   Start at  13:43:46
-   Duration  1.09s (import 40%, transform 27%, tests 17%, worker 16%, environment 1%)
+   Start at  14:01:24
+   Duration  985ms (import 41%, transform 26%, tests 17%, worker 15%, environment 1%)
 

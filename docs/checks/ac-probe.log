@@ -1,3 +1,7 @@
+
+> clawhunt-2277-faq-support@1.0.0 probe
+> tsc scripts/ac-logs.ts --outDir .tmp-ac --module commonjs --target es2020 --moduleResolution node --esModuleInterop --skipLibCheck && node .tmp-ac/scripts/ac-logs.js
+
 AC1 events=[i1@0,i2@100,i3@200,i4@300,i5@400]
 AC1 t=799ms calls=0
 AC1 t=800ms calls=1 query="会员 权益"
