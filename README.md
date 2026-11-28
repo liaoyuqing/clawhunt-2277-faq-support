@@ -26,8 +26,8 @@ miniprogram/
     butler/chat/index            管家对话落地页（桩，回显搜索词）
     mine/index                   「我的」入口（帮助中心）
 tests/            vitest，9 个 spec / 84 条用例
-docs/screenshots/ 模拟器实拍 10 张 + INDEX.md（文件名 / 入口参数 / 画面文案原文）
-docs/checks/      verify.log（build:npm + tsc + vitest 完整输出）与 ac1–ac4 分项取证日志
+docs/screenshots/ 模拟器实拍 12 张 + INDEX.md（文件名 / 入口参数 / 画面文案原文）
+docs/checks/      verify.log（build:npm + tsc + vitest 完整输出）与 ac1–ac4 分项取证日志、data-and-paging.log
 ```
 
 ## 跑起来
@@ -71,6 +71,6 @@ npm run verify              # build:npm → tsc --noEmit → vitest run，三步
 
 ## 截图取证
 
-十张图都是本机微信开发者工具模拟器实拍（429×926），逐张的入口参数与画面文案原文见
+十二张图都是本机微信开发者工具模拟器实拍（429×926），逐张的入口参数与画面文案原文见
 [`docs/screenshots/INDEX.md`](docs/screenshots/INDEX.md)。模拟器的元素级输入指令在本机不可用时，
 状态通过页面的 `demo` 入口参数构造，而 `demo` 分支调用的仍是同一套逻辑函数，`tests/screenshots.spec.ts` 守住这一点。
