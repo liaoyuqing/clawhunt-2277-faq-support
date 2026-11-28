@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="title">转人工</view>
+    <view class="desc">这里会把来源信息一起带给管家，不用重复描述问题。</view>
+  </view>
+
+  <view class="card" id="context-card">
+    <view class="row" wx:if="{{sourceText}}">
+      <text class="row__k">来源</text>
+      <text class="row__v" id="ctx-source">{{sourceText}}</text>
+    </view>
+    <view class="row" wx:if="{{faqId}}">
+      <text class="row__k">faq_id</text>
+      <text class="row__v" id="ctx-faq">{{faqId}}</text>
+    </view>
+    <view class="row" wx:if="{{from}}">
+      <text class="row__k">from</text>
+      <text class="row__v" id="ctx-from">{{from}}</text>
+    </view>
+    <view class="row" wx:if="{{query}}">
+      <text class="row__k">搜索词</text>
+      <text class="row__v" id="ctx-q">{{query}}</text>
+    </view>
+    <view class="row" wx:if="{{!hasContext}}">
+      <text class="row__v" id="ctx-none">未带来源，按普通咨询处理</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <t-button theme="primary" size="large" block disabled>提交工单</t-button>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <view class="org">{{orgName}}</view>
+    <view class="org-sub">会员空间平台 · 小程序会员端</view>
+  </view>
+
+  <view class="card" id="menu-card">
+    <view class="menu-row" id="menu-faq" bindtap="goFaq">
+      <text class="menu-row__label">{{faqEntry}}</text>
+      <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+    </view>
+    <view class="menu-row">
+      <text class="menu-row__label">会员权益</text>
+      <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+    </view>
+    <view class="menu-row">
+      <text class="menu-row__label">发票管理</text>
+      <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+    </view>
+  </view>
+</view>

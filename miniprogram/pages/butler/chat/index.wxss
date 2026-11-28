@@ -1,0 +1,34 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f7;
+  padding: 32rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  word-break: break-all;
+}
+
+.bubble--user {
+  margin-left: auto;
+  background: #0052d9;
+  color: #ffffff;
+}
+
+.bubble--butler {
+  background: #ffffff;
+  color: #1f2329;
+}
+
+.hint {
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #8b8f96;
+}

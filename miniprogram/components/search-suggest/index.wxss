@@ -1,0 +1,31 @@
+.suggest {
+  background: #ffffff;
+  margin: 0 0 16rpx;
+  box-shadow: 0 8rpx 20rpx rgba(31, 35, 41, 0.08);
+}
+
+.suggest__head {
+  font-size: 24rpx;
+  color: #8b8f96;
+  padding: 16rpx 24rpx 8rpx;
+}
+
+.suggest__row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #f0f1f2;
+}
+
+.suggest__q {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2329;
+  line-height: 1.5;
+}
+
+.kw-hit {
+  color: #0052d9;
+  font-weight: 600;
+}

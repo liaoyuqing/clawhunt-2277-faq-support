@@ -1,0 +1,20 @@
+<view class="suggest" wx:if="{{visible}}" id="suggest-panel">
+  <view class="suggest__head">搜索结果 · {{limitText}}</view>
+  <view
+    class="suggest__row"
+    wx:for="{{rows}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="onPick"
+  >
+    <text class="suggest__q">
+      <text
+        wx:for="{{item.segments}}"
+        wx:for-item="seg"
+        wx:key="index"
+        class="{{seg.hit ? 'kw-hit' : ''}}"
+      >{{seg.text}}</text>
+    </text>
+    <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+  </view>
+</view>

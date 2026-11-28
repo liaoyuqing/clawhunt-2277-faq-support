@@ -1,0 +1,161 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f7;
+  padding-bottom: 40rpx;
+}
+
+.search-bar {
+  background: #ffffff;
+  padding: 20rpx 24rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.suggest {
+  background: #ffffff;
+  margin: 0 0 16rpx;
+  box-shadow: 0 8rpx 20rpx rgba(31, 35, 41, 0.08);
+}
+
+.suggest__head {
+  font-size: 24rpx;
+  color: #8b8f96;
+  padding: 16rpx 24rpx 8rpx;
+}
+
+.suggest__row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #f0f1f2;
+}
+
+.suggest__q {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2329;
+  line-height: 1.5;
+}
+
+.empty {
+  background: #ffffff;
+  margin: 16rpx 24rpx;
+  border-radius: 20rpx;
+  padding: 56rpx 32rpx 48rpx;
+  text-align: center;
+}
+
+.empty__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.empty__desc {
+  font-size: 26rpx;
+  color: #8b8f96;
+  margin-top: 12rpx;
+}
+
+.empty__actions {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+.body {
+  padding: 0 24rpx;
+}
+
+.block {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.block__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.block__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.block__note {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #8b8f96;
+}
+
+.hot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0f1f2;
+}
+
+.hot-row__idx {
+  width: 36rpx;
+  font-size: 26rpx;
+  color: #0052d9;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.hot-row__q {
+  flex: 1;
+  font-size: 27rpx;
+  color: #1f2329;
+  line-height: 1.5;
+}
+
+.browse {
+  display: flex;
+  height: 720rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.browse__side {
+  width: 200rpx;
+  background: #f5f6f7;
+  flex-shrink: 0;
+}
+
+.browse__main {
+  flex: 1;
+  background: #ffffff;
+  padding: 0 20rpx;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f1f2;
+}
+
+.item-row__q {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2329;
+  line-height: 1.5;
+}
+
+.load-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #8b8f96;
+  padding: 24rpx 0;
+}

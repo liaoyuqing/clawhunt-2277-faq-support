@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "帮助中心",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "search-suggest": "/components/search-suggest/index",
+    "t-search": "tdesign-miniprogram/search/search",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-side-bar": "tdesign-miniprogram/side-bar/side-bar",
+    "t-side-bar-item": "tdesign-miniprogram/side-bar-item/side-bar-item"
+  }
+}

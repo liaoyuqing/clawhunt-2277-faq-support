@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="card" wx:if="{{!notFound}}" id="faq-card">
+    <view class="q" id="faq-title">{{question}}</view>
+    <view class="answer" id="faq-answer">
+      <rich-text nodes="{{answerHtml}}" />
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{notFound}}" id="not-found">
+    <view class="q">问题不存在</view>
+    <view class="answer">该问题可能已下线，请返回帮助中心重新查找。</view>
+  </view>
+
+  <!-- 相关问题 3 条 -->
+  <view class="card" wx:if="{{!notFound}}" id="related-block">
+    <view class="card__title">相关问题</view>
+    <view
+      class="rel-row"
+      wx:for="{{related}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onRelatedTap"
+    >
+      <text class="rel-row__q">{{item.question}}</text>
+      <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+    </view>
+  </view>
+
+  <!-- 这条回答有帮助吗？ -->
+  <view class="card feedback" wx:if="{{!notFound}}" id="feedback-block">
+    <view class="feedback__title" id="feedback-title">{{feedbackTitle}}</view>
+    <view class="feedback__actions" wx:if="{{tappable}}">
+      <t-button id="btn-useful" theme="primary" variant="outline" size="medium" bind:tap="onUseful">有用</t-button>
+      <t-button id="btn-not-useful" theme="default" variant="outline" size="medium" bind:tap="onNotUseful">没用</t-button>
+    </view>
+    <view class="feedback__done" wx:if="{{!tappable}}" id="feedback-done">
+      <t-icon name="check-circle-filled" size="32rpx" color="#2ba471" />
+      <text class="feedback__done-text">{{submittedTip}}</text>
+    </view>
+  </view>
+
+  <!-- 原因选择：没解决 / 看不懂 / 信息过时 -->
+  <view class="sheet" wx:if="{{reasonSheetOpen}}" id="reason-sheet">
+    <view class="sheet__title">请选择没帮到你的原因</view>
+    <view
+      class="sheet__opt {{reasonDraft === item.key ? 'sheet__opt--active' : ''}}"
+      wx:for="{{reasons}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onReasonTap"
+    >
+      <text class="sheet__label">{{item.label}}</text>
+      <t-icon wx:if="{{reasonDraft === item.key}}" name="check" size="32rpx" color="#0052d9" />
+    </view>
+    <t-button id="btn-submit-feedback" theme="primary" size="medium" block bind:tap="onSubmitFeedback">提交</t-button>
+  </view>
+
+  <!-- 底部固定按钮：原因面板展开时让位，避免「提交」被压住 -->
+  <view class="bottom-bar" wx:if="{{!notFound && !reasonSheetOpen}}" id="bottom-bar">
+    <t-button id="btn-handoff" theme="primary" size="large" block bind:tap="onHandoff">仍未解决？转人工</t-button>
+  </view>
+</view>

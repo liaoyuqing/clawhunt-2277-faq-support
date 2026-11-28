@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="bubble bubble--user" wx:if="{{hasQuery}}" id="user-bubble">
+    <text id="butler-q">{{query}}</text>
+  </view>
+  <view class="bubble bubble--butler" id="butler-bubble">
+    <text id="butler-opening">{{opening}}</text>
+  </view>
+  <view class="hint">管家对话（另一工单实现），此处只回显带入的搜索词</view>
+</view>

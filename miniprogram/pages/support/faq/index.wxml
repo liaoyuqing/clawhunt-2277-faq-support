@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 顶部搜索区：输入防抖 400ms 后调搜索接口，下拉展示前 10 条并高亮关键词 -->
+  <view class="search-bar">
+    <t-search
+      id="faq-search"
+      value="{{keyword}}"
+      placeholder="搜索问题关键词"
+      shape="round"
+      clearable
+      bind:change="onInput"
+      bind:clear="onClear"
+    />
+  </view>
+
+  <!-- 搜索联想下拉组件：关键词切分由页面 logic 算好传入，组件只渲染 -->
+  <search-suggest
+    visible="{{suggestOpen}}"
+    rows="{{suggestRows}}"
+    limitText="{{suggestLimit}}"
+    bind:pick="onSuggestPick"
+  />
+
+  <!-- 搜索无结果：转人工 / 问问管家两个出口 -->
+  <view class="empty" wx:if="{{showEmpty}}" id="empty-panel">
+    <view class="empty__title">{{emptyTip}}</view>
+    <view class="empty__desc">换个词试试，或者直接找人问</view>
+    <view class="empty__actions">
+      <t-button id="empty-handoff" theme="primary" size="medium" bind:tap="onEmptyHandoff">转人工</t-button>
+      <t-button id="empty-butler" theme="default" size="medium" bind:tap="onEmptyButler">问问管家</t-button>
+    </view>
+  </view>
+
+  <view class="body" wx:if="{{!showEmpty}}">
+    <!-- 热门问题 10 条 -->
+    <view class="block" id="hot-block" wx:if="{{!suggestOpen}}">
+      <view class="block__head">
+        <text class="block__title">热门问题</text>
+        <text class="block__note">近 7 天最多人查看</text>
+      </view>
+      <view class="hot-list">
+        <view
+          class="hot-row"
+          wx:for="{{hotItems}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onHotTap"
+        >
+          <text class="hot-row__idx">{{index + 1}}</text>
+          <text class="hot-row__q">{{item.question}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类浏览：t-side-bar 左侧分类、右侧条目列表，触底加载 -->
+    <view class="block" id="category-block" wx:if="{{!suggestOpen}}">
+      <view class="block__head">
+        <text class="block__title">分类浏览</text>
+        <text class="block__note">{{listItems.length}} 条 · {{hasMore ? '上滑加载更多' : '已全部加载'}}</text>
+      </view>
+      <view class="browse">
+        <view class="browse__side">
+          <t-side-bar value="{{activeCategory}}">
+            <t-side-bar-item
+              wx:for="{{categories}}"
+              wx:key="id"
+              value="{{item.id}}"
+              label="{{item.name}}"
+              data-id="{{item.id}}"
+              bind:click="onCategoryTap"
+            />
+          </t-side-bar>
+        </view>
+        <scroll-view class="browse__main" scroll-y>
+          <view
+            class="item-row"
+            wx:for="{{listItems}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="onListItemTap"
+          >
+            <text class="item-row__q">{{item.question}}</text>
+            <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+          </view>
+          <view class="load-tip" wx:if="{{loading}}">加载中…</view>
+          <view class="load-tip" wx:if="{{!loading && hasMore}}">上滑加载更多</view>
+          <view class="load-tip" wx:if="{{!loading && !hasMore}}">已全部加载</view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

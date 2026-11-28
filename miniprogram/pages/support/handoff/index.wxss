@@ -1,0 +1,48 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f7;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.desc {
+  font-size: 26rpx;
+  color: #8b8f96;
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f1f2;
+}
+
+.row__k {
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #8b8f96;
+  flex-shrink: 0;
+}
+
+.row__v {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1f2329;
+  word-break: break-all;
+}

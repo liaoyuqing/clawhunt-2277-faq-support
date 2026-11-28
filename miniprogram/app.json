@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/support/faq/index",
+    "pages/support/faq-detail/index",
+    "pages/support/handoff/index",
+    "pages/butler/chat/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "帮助中心",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
