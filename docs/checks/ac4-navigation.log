@@ -1,0 +1,8 @@
+AC4 handoff_url=/pages/support/handoff/index?from=faq_search&q=zzz%E4%B8%8D%E5%AD%98%E5%9C%A8
+AC4 butler_url=/pages/butler/chat/index?q=zzz%E4%B8%8D%E5%AD%98%E5%9C%A8
+AC4 handoff_onload from="faq_search" q="zzz不存在" source="来自 FAQ 搜索"
+AC4 butler_onload q="zzz不存在" hasQuery=true
+AC4 tricky_url=/pages/support/handoff/index?from=faq_search&q=%E4%BC%9A%E5%91%98%20%26%20%E6%9D%83%E7%9B%8A%20%3D%20100%25%20%23tag
+AC4 tricky_roundtrip="会员 & 权益 = 100% #tag"
+AC4 tricky_url_ampersand_count=2
+AC4 detail_handoff_source="来自 FAQ FAQ-1010"

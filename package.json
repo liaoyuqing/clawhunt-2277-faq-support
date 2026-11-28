@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:verbose": "vitest run --reporter=verbose",
+    "probe": "tsc scripts/ac-logs.ts --outDir .tmp-ac --module commonjs --target es2020 --moduleResolution node --esModuleInterop --skipLibCheck && node .tmp-ac/scripts/ac-logs.js",
     "verify": "npm run build:npm && npm run typecheck && npm run test"
   },
   "dependencies": {

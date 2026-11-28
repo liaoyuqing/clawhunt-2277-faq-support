@@ -1,0 +1,35 @@
+AC1 events=[i1@0,i2@100,i3@200,i4@300,i5@400]
+AC1 t=799ms calls=0
+AC1 t=800ms calls=1 query="会员 权益"
+AC1 after_cancel calls=0
+AC1 page_logic t=399ms search_mock_calls=0
+AC1 page_logic t=400ms search_mock_calls=1 query="会员权益"
+AC1 page_logic suggest_rows=4
+AC2 splitHighlight("会员权益如何查看","会员") = [{"text":"会员","hit":true},{"text":"权益如何查看","hit":false}]
+AC2 case_insensitive("VIP 专属客服与 vip 通道","vip") = [{"text":"VIP","hit":true},{"text":" 专属客服与 ","hit":false},{"text":"vip","hit":true},{"text":" 通道","hit":false}]
+AC2 regex_special("费用(含税)*2+服务费?","(含税)*2+") = [{"text":"费用","hit":false},{"text":"(含税)*2+","hit":true},{"text":"服务费?","hit":false}]
+AC2 empty_keyword("会员权益","") = [{"text":"会员权益","hit":false}]
+AC2 null_text = []
+AC2 round_trip_equals_source = true
+AC3 t0 state=idle label="这条回答有帮助吗？" canTap=true
+AC3 tap_useful state=submitting reason=null
+AC3 submit_ok state=submitted label="已反馈" canTap=false
+AC3 idempotent_same_object=true
+AC3 detail question="会员权益如何查看" related=3
+AC3 after_not_useful sheet=true draft=null
+AC3 after_pick draft=not_solved
+AC3 after_submit label="已反馈" tappable=false mock_calls=1
+AC3 taps_after_submit=3 mock_calls=1 state=submitted reason=not_solved
+AC4 handoff_url=/pages/support/handoff/index?from=faq_search&q=zzz%E4%B8%8D%E5%AD%98%E5%9C%A8
+AC4 butler_url=/pages/butler/chat/index?q=zzz%E4%B8%8D%E5%AD%98%E5%9C%A8
+AC4 handoff_onload from="faq_search" q="zzz不存在" source="来自 FAQ 搜索"
+AC4 butler_onload q="zzz不存在" hasQuery=true
+AC4 tricky_url=/pages/support/handoff/index?from=faq_search&q=%E4%BC%9A%E5%91%98%20%26%20%E6%9D%83%E7%9B%8A%20%3D%20100%25%20%23tag
+AC4 tricky_roundtrip="会员 & 权益 = 100% #tag"
+AC4 tricky_url_ampersand_count=2
+AC4 detail_handoff_source="来自 FAQ FAQ-1010"
+DATA total_items=54 hot_items=10
+DATA category_page1 items=8 page=1 hasMore=true
+DATA category_page2 items=1 page=2 hasMore=false
+DATA category_merged total=9
+DATA empty_search items=0

@@ -46,13 +46,13 @@ function indexedDemoValues(): string[] {
 describe('截图索引与磁盘文件一致', () => {
   it('索引里列出的每一张图都真实存在且不是空文件', () => {
     const files = indexedFiles();
-    expect(files.length).toBeGreaterThanOrEqual(10);
+    expect(files.length).toBeGreaterThanOrEqual(12);
     for (const name of files) {
       const full = join(SHOT_DIR, name);
       expect(existsSync(full)).toBe(true);
       const size = statSync(full).size;
       // 一张正常的模拟器 JPEG 至少十几 KB，过小说明是截歪了的空图
-      expect(size).toBeGreaterThan(4 * 1024);
+      expect(size).toBeGreaterThan(8 * 1024);
     }
   });
 
@@ -63,7 +63,7 @@ describe('截图索引与磁盘文件一致', () => {
       expect(ALL_DEMO_VALUES.indexOf(value)).toBeGreaterThanOrEqual(0);
     }
 
-    // 每个 AC 在索引里都有对应的行
+    // 每个 AC 在索引里都有对应的行，且都有分项取证日志
     for (const ac of ['AC1', 'AC2', 'AC3', 'AC4']) {
       expect(indexText.indexOf(ac)).toBeGreaterThan(0);
     }

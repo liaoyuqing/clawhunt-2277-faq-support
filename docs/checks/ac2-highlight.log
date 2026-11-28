@@ -1,0 +1,6 @@
+AC2 splitHighlight("会员权益如何查看","会员") = [{"text":"会员","hit":true},{"text":"权益如何查看","hit":false}]
+AC2 case_insensitive("VIP 专属客服与 vip 通道","vip") = [{"text":"VIP","hit":true},{"text":" 专属客服与 ","hit":false},{"text":"vip","hit":true},{"text":" 通道","hit":false}]
+AC2 regex_special("费用(含税)*2+服务费?","(含税)*2+") = [{"text":"费用","hit":false},{"text":"(含税)*2+","hit":true},{"text":"服务费?","hit":false}]
+AC2 empty_keyword("会员权益","") = [{"text":"会员权益","hit":false}]
+AC2 null_text = []
+AC2 round_trip_equals_source = true

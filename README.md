@@ -27,7 +27,7 @@ miniprogram/
     mine/index                   「我的」入口（帮助中心）
 tests/            vitest，9 个 spec / 84 条用例
 docs/screenshots/ 模拟器实拍 10 张 + INDEX.md（文件名 / 入口参数 / 画面文案原文）
-docs/checks/      verify.log —— build:npm + tsc + vitest 的完整输出
+docs/checks/      verify.log（build:npm + tsc + vitest 完整输出）与 ac1–ac4 分项取证日志
 ```
 
 ## 跑起来
@@ -36,6 +36,25 @@ docs/checks/      verify.log —— build:npm + tsc + vitest 的完整输出
 npm install                 # tdesign-miniprogram 与测试依赖
 npm run verify              # build:npm → tsc --noEmit → vitest run，三步全绿再往下
 ```
+
+三步的预期输出（完整原件见 [`docs/checks/verify.log`](docs/checks/verify.log)）：
+
+```
+> node scripts/build-npm.mjs
+[build-npm] tdesign-miniprogram@1.18.0 → miniprogram/miniprogram_npm/tdesign-miniprogram
+[build-npm] 产物文件数 1191，总字节 1533408
+
+> tsc --noEmit
+（无输出即通过）
+
+> vitest run
+ Test Files  9 passed (9)
+      Tests  84 passed (84)
+```
+
+另外有一条取证脚本 `npm run probe`：用 tsc 把 `scripts/ac-logs.ts` 编译到临时目录后直接跑，
+把四条 AC 的过程数字打到 stdout，落进 `docs/checks/` 下的分项日志（`ac1-debounce.log` 等）。
+它跑的是与单测同一批函数，只是输出成人能读的行。
 
 在微信开发者工具里打开本目录即可编译；`miniprogram_npm` 由 `npm run build:npm` 生成，不进版本库。
 

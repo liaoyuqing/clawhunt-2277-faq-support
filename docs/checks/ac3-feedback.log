@@ -1,0 +1,9 @@
+AC3 t0 state=idle label="这条回答有帮助吗？" canTap=true
+AC3 tap_useful state=submitting reason=null
+AC3 submit_ok state=submitted label="已反馈" canTap=false
+AC3 idempotent_same_object=true
+AC3 detail question="会员权益如何查看" related=3
+AC3 after_not_useful sheet=true draft=null
+AC3 after_pick draft=not_solved
+AC3 after_submit label="已反馈" tappable=false mock_calls=1
+AC3 taps_after_submit=3 mock_calls=1 state=submitted reason=not_solved

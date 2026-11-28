@@ -1,0 +1,5 @@
+DATA total_items=54 hot_items=10
+DATA category_page1 items=8 page=1 hasMore=true
+DATA category_page2 items=1 page=2 hasMore=false
+DATA category_merged total=9
+DATA empty_search items=0
